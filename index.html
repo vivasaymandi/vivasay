@@ -475,23 +475,99 @@ dialog::backdrop{background:rgba(10,20,6,.55)}
 .obtns .btn{text-decoration:none}
 details summary{cursor:pointer}
 
+
+/* login page */
+#lock{background:radial-gradient(120% 80% at 50% 0%,#1a1a1a 0%,#000 60%);overflow-y:auto;justify-content:flex-start}
+.loginbox{width:min(380px,92vw);margin:auto 0;padding:8px 0 20px;text-align:center}
+.loginbox img{width:min(270px,72vw);display:block;margin:0 auto 6px}
+.loginbox .tag{color:#F3DFA6;font-size:.85rem;margin:0 0 18px}
+.lcard{background:#121212;border:1px solid #2a2a2a;border-radius:20px;padding:20px 18px;text-align:left;box-shadow:0 10px 40px rgba(233,180,35,.08)}
+.lcard h2{color:#fff;margin:0 0 4px;font-size:1.3rem}
+.lcard .sub{color:#aaa;font-size:.85rem;margin:0 0 14px}
+.lcard label{color:#cfcfcf}
+.lcard input[type=text],.lcard input[type=password]{background:#1d1d1d;border:1.5px solid #333;color:#fff;font-size:17px;padding:12px 14px}
+.lcard input:focus{border-color:#E9B423;background:#222}
+.lfield{margin-bottom:12px;position:relative}
+.eye{position:absolute;right:8px;bottom:8px;border:0;background:transparent;color:#E9B423;font-weight:700;padding:6px 8px;cursor:pointer;font-size:.85rem}
+.lrem{display:flex;align-items:center;gap:8px;color:#ccc !important;font-size:.88rem;margin:4px 0 14px;font-weight:500}
+.lrem input{width:18px;height:18px;accent-color:#E9B423}
+.lbtn{width:100%;border:0;border-radius:13px;padding:13px;font:inherit;font-size:1.1rem;font-weight:800;background:#E9B423;color:#111;cursor:pointer}
+.lbtn:disabled{opacity:.6}
+.lerr{color:#FF8A80;font-weight:700;min-height:1.2em;margin:0 0 8px;font-size:.9rem}
+.lfoot{color:#888;font-size:.8rem;margin-top:14px;text-align:center}
+.logoutbtn{height:36px;padding:0 10px;gap:4px;font:inherit;font-size:.8rem;font-weight:800;border-radius:18px;display:flex !important;align-items:center;border:1.5px solid #E9B423;background:transparent;color:#E9B423;cursor:pointer;display:grid;place-items:center}
+.logoutbtn svg{width:18px;height:18px}
+/* customer suggestions */
+.sugg{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sugg button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+.sugg button b{display:block}
+.sugg button span.m{font-size:.8rem;color:var(--muted)}
+.sugg .av{width:34px;height:34px;font-size:.9rem}
+.lockname{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--paddy2);font-weight:700;margin-top:4px}
+
+.langbtn{height:36px;padding:0 10px;border-radius:18px;border:1.5px solid #E9B423;background:transparent;color:#E9B423;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+.lgtop{display:flex;justify-content:flex-end;margin-bottom:6px}
+.forgot{display:block;text-align:center;margin-top:12px;color:#E9B423;font-weight:700;font-size:.9rem;background:none;border:0;width:100%;cursor:pointer;font-family:inherit}
+#fpBox .lfield{margin-bottom:10px}
+.fpstep[hidden]{display:none}
+.fpacc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.fpacc button{border:1.5px solid #444;background:#1d1d1d;color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+.fpacc button[aria-pressed="true"]{border-color:#E9B423;color:#E9B423}
+
+@media (max-width:440px){.logoutbtn .lt{display:none}.logoutbtn{padding:0 8px}.brandlogo{height:50px}.hdr-right{gap:6px}.todaypill{padding:2px 8px}.todaypill b{font-size:.95rem}}
+.logoutbtn{border-color:#ff8a80 !important;color:#ff8a80 !important}
 </style>
 
 </head>
 <body>
 <div id="lock" hidden>
-  <img id="lockLogo" alt="விவசாய்">
-  <p id="lockMsg">PIN போடுங்க</p>
-  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-  <div class="keypad" id="keypad"></div>
-  <div class="who">Owner அல்லது Staff PIN</div>
+  <div class="loginbox">
+    <img id="lockLogo" alt="விவசாய்">
+    <p class="tag">அரிசி மண்டி · Billing &amp; கணக்கு <span style="opacity:.5">· v13</span></p>
+    <div class="lgtop"><button type="button" class="langbtn" id="lgLang">English</button></div>
+    <form class="lcard" id="loginForm" autocomplete="off">
+      <h2 id="lgTitle">Login</h2>
+      <p class="sub" id="lgSub">உங்க username, password போடுங்க</p>
+      <div class="lfield"><label for="lgUser">Username</label><input type="text" id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="எ.கா. owner"></div>
+      <div class="lfield"><label for="lgPw">Password</label><input type="password" id="lgPw" autocomplete="current-password" placeholder="••••••"><button type="button" class="eye" id="lgEye">காட்டு</button></div>
+      <div class="lfield" id="lgPw2Row" hidden><label for="lgPw2">Password மறுபடி</label><input type="password" id="lgPw2" autocomplete="new-password" placeholder="••••••"></div>
+      <label class="lrem"><input type="checkbox" id="lgRem"> இந்த phone-ல login-ஆ இருக்கட்டும்</label>
+      <p class="lerr" id="lockMsg"></p>
+      <button class="lbtn" id="lgGo" type="submit">Login</button>
+      <p class="lfoot" id="lgFoot">Staff: Owner கொடுத்த username / password</p>
+      <button type="button" class="forgot" id="fpOpen">Username / Password மறந்துட்டீங்களா?</button>
+    </form>
+    <div class="lcard" id="fpBox" hidden>
+      <h2>🔑 Username / Password மறந்துட்டீங்களா?</h2>
+      <div class="fpstep" id="fp1">
+        <p class="sub">பதிவு செஞ்ச மொபைல் நம்பர் போடுங்க. அதுக்கு OTP வரும்.</p>
+        <div class="lfield"><label for="fpPhone">மொபைல் நம்பர்</label><input type="text" id="fpPhone" inputmode="numeric" maxlength="10" placeholder="10 இலக்கம்"></div>
+        <div id="recapBox"></div>
+        <button class="lbtn" id="fpSend" type="button">OTP அனுப்பு</button>
+      </div>
+      <div class="fpstep" id="fp2" hidden>
+        <p class="sub" id="fp2msg">OTP அனுப்பியாச்சு</p>
+        <div class="lfield"><label for="fpCode">வந்த OTP போடுங்க</label><input type="text" id="fpCode" inputmode="numeric" maxlength="6" placeholder="6 இலக்கம்" autocomplete="one-time-code"></div>
+        <button class="lbtn" id="fpVerify" type="button">சரி பார்</button>
+      </div>
+      <div class="fpstep" id="fp3" hidden>
+        <p class="sub">உங்க username:</p>
+        <div class="fpacc" id="fpAcc"></div>
+        <div class="lfield"><label for="fpNew">புது password</label><input type="password" id="fpNew" autocomplete="new-password"></div>
+        <div class="lfield"><label for="fpNew2">Password மறுபடி</label><input type="password" id="fpNew2" autocomplete="new-password"></div>
+        <button class="lbtn" id="fpSave" type="button">புது password சேமி</button>
+      </div>
+      <p class="lerr" id="fpMsg"></p>
+      <button type="button" class="forgot" id="fpBack">← Login-க்கு திரும்ப</button>
+    </div>
+  </div>
 </div>
 
 <header class="top">
   <div class="brand">
     <img class="brandlogo" id="hdrLogo" alt="விவசாய்" src="">
     <div class="sr"><h1 id="hdrName">விவசாய் அரிசி மண்டி</h1><p id="hdrSub">சேலம்</p></div>
-    <div class="hdr-right"><div class="todaypill"><span id="roleLbl">இன்று விற்பனை</span><b id="hdrToday">₹0</b></div><button class="helpbtn" id="helpBtn" aria-label="எப்படி use பண்றது">?</button></div>
+    <div class="hdr-right"><div class="todaypill"><span id="roleLbl">இன்று விற்பனை</span><b id="hdrToday">₹0</b></div><button class="langbtn" id="langBtn" aria-label="மொழி">EN</button><button class="helpbtn" id="helpBtn" aria-label="எப்படி use பண்றது">?</button><button class="logoutbtn" id="hdrLogout" aria-label="Logout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="lt">Logout</span></button></div>
   </div>
 </header>
 
@@ -536,10 +612,11 @@ details summary{cursor:pointer}
       <div><label for="cPhone">போன் நம்பர்</label><input id="cPhone" inputmode="numeric" maxlength="10" placeholder="10 இலக்கம்" autocomplete="off"></div>
       <div><label for="cName">பெயர்</label><input id="cName" placeholder="பெயர்" autocomplete="off"></div>
     </div>
+    <div class="sugg" id="sugg" hidden></div>
     <p class="hint" id="custHint" hidden></p>
     <div class="seg" style="grid-template-columns:1fr 1fr;margin-top:10px">
       <input type="radio" name="tier" id="t1" value="retail" checked><label for="t1">🏠 சில்லறை</label>
-      <input type="radio" name="tier" id="t2" value="wholesale"><label for="t2">🏪 மொத்தம் (Wholesale)</label>
+      <input type="radio" name="tier" id="t2" value="wholesale"><label for="t2">🏪 மொத்த வியாபாரம்</label>
     </div>
     <p class="hint" id="creditHint" hidden style="color:var(--danger);font-weight:700"></p>
   </div>
@@ -582,13 +659,16 @@ details summary{cursor:pointer}
     <input id="q" placeholder="🔍 பெயர் / போன் / பில் நம்பர்">
     <input id="dateF" type="date" style="width:150px">
   </div>
-  <button class="btn husk block" id="exportXlsx" style="margin-bottom:12px">⬇ Excel download (.xlsx)</button>
+  <div class="grid2" style="grid-template-columns:1fr 1fr;margin-bottom:12px">
+    <button class="btn husk" id="xlSales">⬇ விற்பனை history<br><small style="font-weight:600">யார், என்ன வாங்கினாங்க</small></button>
+    <button class="btn" id="xlCust" style="background:var(--t-blue)">⬇ வாடிக்கையாளர் list<br><small style="font-weight:600">பெயர், போன்</small></button>
+  </div>
   <div class="list" id="billList"></div>
 </section>
 
 <!-- ===== CUSTOMERS ===== -->
 <section id="tab-cust" hidden>
-  <div class="tools" style="grid-template-columns:1fr"><input id="cq" placeholder="🔍 பெயர் / போன்"></div>
+  <div class="tools" style="grid-template-columns:1fr auto"><input id="cq" placeholder="🔍 பெயர் / போன்"><button class="btn" id="addCust" style="background:var(--t-blue)">+ புது</button></div>
   <div class="filter"><button id="dueOnly" aria-pressed="false">கடன் பாக்கி மட்டும்</button></div>
   <div class="list" id="custList"></div>
 </section>
@@ -618,7 +698,7 @@ details summary{cursor:pointer}
         <button data-pane="expense" style="background:var(--t-teal)"><span class="ai">🧾</span><b>செலவு</b><span>கூலி, கரண்ட், வாடகை</span></button>
         <button data-pane="profit" style="background:var(--t-purple)"><span class="ai">💹</span><b>லாபம்</b><span>விற்பனை − செலவு</span></button>
         <button data-pane="offer" style="background:var(--t-pink)"><span class="ai">🎁</span><b>ஆஃபர்</b><span>தள்ளுபடி, poster</span></button>
-        <button data-pane="staff" style="background:var(--t-indigo)"><span class="ai">👥</span><b>Staff &amp; Lock</b><span>வேலையாள் PIN</span></button>
+        <button data-pane="staff" style="background:var(--t-indigo)"><span class="ai">👥</span><b>Users</b><span>Username / Password</span></button>
         <button data-pane="printer" style="background:#455A64"><span class="ai">🖨️</span><b>Printer</b><span>Bluetooth bill print</span></button>
         <button data-pane="shop" style="background:#6D4C41"><span class="ai">🏪</span><b>கடை &amp; Logo</b><span>பெயர், UPI, PIN</span></button>
         <button data-pane="activity" style="background:#5D4037"><span class="ai">📜</span><b>Activity log</b><span>யார் என்ன பண்ணாங்க</span></button>
@@ -798,23 +878,22 @@ details summary{cursor:pointer}
     </div>
 
     <div class="apane" data-pane="staff" hidden>
-      <div class="backbar"><button class="back">← பின்</button><h2>👥 Staff &amp; Lock</h2></div>
+      <div class="backbar"><button class="back">← பின்</button><h2>👥 Users</h2></div>
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <div><b>App lock</b><p class="note" style="margin:0">App திறக்கும்போது PIN கேக்கும். Staff PIN-ல பில் மட்டும் போடலாம்.</p></div>
-          <label class="sw"><input type="checkbox" id="appLock" aria-label="App lock"><span></span></label>
-        </div>
-      </div>
-      <div class="card">
-        <h2>புது Staff</h2>
+        <h2>புது User உருவாக்கு</h2>
         <div class="grid2" style="grid-template-columns:1fr 1fr">
-          <input id="stName" placeholder="பெயர்">
-          <input id="stPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN">
+          <input id="stName" placeholder="Username (எ.கா. kumar)" autocapitalize="none">
+          <input id="stPin" type="text" placeholder="Password" autocapitalize="none">
+          <input id="stPhone" inputmode="numeric" maxlength="10" placeholder="OTP வர மொபைல் (optional)" style="grid-column:1/-1">
         </div>
-        <button class="btn block" id="stAdd" style="margin-top:10px;background:var(--t-indigo)">Staff சேர்</button>
+        <div class="seg" style="grid-template-columns:1fr 1fr;margin-top:10px">
+          <input type="radio" name="strole" id="sr1" value="staff" checked><label for="sr1">👤 Staff (பில் மட்டும்)</label>
+          <input type="radio" name="strole" id="sr2" value="owner"><label for="sr2">🔑 Owner (எல்லாம்)</label>
+        </div>
+        <button class="btn block" id="stAdd" style="margin-top:10px;background:var(--t-indigo)">User உருவாக்கு</button>
         <p class="note" style="margin:8px 0 0">Staff: பில், பில்கள், வாடிக்கையாளர், பணம் வரவு மட்டும். லாபம், கொள்முதல், விலை மாத்துவது, delete முடியாது.</p>
       </div>
-      <div class="card"><h2>Staff list</h2><div id="staffList"></div></div>
+      <div class="card"><h2>Users list</h2><div id="ownerRow"></div><div id="staffList"></div></div>
     </div>
 
     <div class="apane" data-pane="printer" hidden>
@@ -852,12 +931,13 @@ details summary{cursor:pointer}
         </div>
         <button class="btn block" id="saveShop">சேமி</button>
       </div>
-      <div class="card"><h2>Owner PIN மாத்து</h2>
+      <div class="card"><h2>🔐 Owner login மாத்து</h2>
+        <div class="grid2 form-row" style="grid-template-columns:1fr 1fr"><div><label for="nUser">Username</label><input id="nUser" autocapitalize="none"></div><div><label for="nPhone">Owner மொபைல் (OTP)</label><input id="nPhone" inputmode="numeric" maxlength="10"></div></div>
         <div class="grid2" style="grid-template-columns:1fr 1fr">
-          <input id="np1" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="புது PIN">
-          <input id="np2" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="மறுபடி">
+          <input id="np1" type="password" placeholder="புது password">
+          <input id="np2" type="password" placeholder="மறுபடி">
         </div>
-        <button class="btn ghost block" id="changePin" style="margin-top:10px">PIN மாத்து</button></div>
+        <button class="btn ghost block" id="changePin" style="margin-top:10px">சேமி</button></div>
     </div>
 
     <div class="apane" data-pane="backup" hidden>
@@ -866,6 +946,7 @@ details summary{cursor:pointer}
         <p class="note" style="margin:0 0 10px">வாரம் ஒரு முறை Backup எடுத்து WhatsApp / Drive-ல வெச்சுக்கோங்க.</p>
         <div class="grid2" style="grid-template-columns:1fr 1fr">
           <button class="btn" id="backupBtn">⬇ Backup எடு</button>
+          <button class="btn husk" id="exportXlsx" style="grid-column:1/-1;order:3">⬇ முழு Excel report (எல்லா sheet)</button>
           <button class="btn ghost" id="restoreBtn">⬆ Restore</button>
         </div>
         <input type="file" id="restoreFile" accept=".json,application/json" hidden>
@@ -944,14 +1025,27 @@ details summary{cursor:pointer}
     <button class="btn block" id="paySave" style="margin-top:10px;background:var(--t-green)">வரவு சேமி</button>
   </div>
   <div class="payform" id="cdProfile">
+    <div class="grid2 form-row" style="grid-template-columns:1fr 1fr"><div><label for="cdName">பெயர்</label><input id="cdName"></div><div><label for="cdAddr">முகவரி</label><input id="cdAddr"></div></div>
     <div class="grid2" style="grid-template-columns:1fr 1fr 1fr;align-items:end">
-      <div><label for="cdType">வகை</label><select id="cdType"><option value="retail">🏠 சில்லறை</option><option value="wholesale">🏪 மொத்தம்</option></select></div>
+      <div><label for="cdType">வகை</label><select id="cdType"><option value="retail">🏠 சில்லறை</option><option value="wholesale">🏪 மொத்த வியாபாரம்</option></select></div>
       <div><label for="cdLimit">கடன் limit ₹</label><input id="cdLimit" type="number" min="0" inputmode="decimal" placeholder="0=இல்ல"></div>
       <div><label for="cdDays">தவணை நாள்</label><input id="cdDays" type="number" min="1" inputmode="numeric"></div>
     </div>
     <button class="btn ghost block" id="cdSaveProf" style="margin-top:8px">அமைப்பு சேமி</button>
   </div>
   <div class="ledger" id="ledger"></div>
+</dialog>
+
+<dialog id="newCustDlg">
+  <div class="sheet-head"><h3 id="ncTitle">👤 புது வாடிக்கையாளர்</h3><button class="x" id="ncClose" aria-label="Close" style="color:var(--muted)">×</button></div>
+  <div class="dlg-body">
+    <div class="form-row"><label for="ncPhone">மொபைல் நம்பர்</label><input id="ncPhone" inputmode="numeric" maxlength="10" placeholder="10 இலக்கம்"></div>
+    <p class="hint" id="ncHint" hidden style="color:var(--danger);font-weight:700;margin:-4px 0 8px"></p>
+    <div class="form-row"><label for="ncName">பெயர்</label><input id="ncName" placeholder="முழு பெயர்"></div>
+    <div class="form-row"><label for="ncAddr">முகவரி / ஊர் (optional)</label><input id="ncAddr" placeholder="எ.கா. 12, பெரியார் தெரு, சேலம்"></div>
+    <div class="form-row"><label for="ncType">வகை</label><select id="ncType"><option value="retail">🏠 சில்லறை</option><option value="wholesale">🏪 மொத்த வியாபாரம் (கடை / ஹோட்டல்)</option></select></div>
+    <button class="btn block" id="ncSave" style="background:var(--t-blue)">சேமி</button>
+  </div>
 </dialog>
 
 <!-- Offer poster picker -->
@@ -981,7 +1075,7 @@ details summary{cursor:pointer}
     <div class="form-row"><label for="qdName">அரிசி பெயர்</label><input id="qdName" placeholder="எ.கா. கர்நாடகா பொன்னி"></div>
     <div class="form-row"><label for="qdRate">விலை ₹ / kg</label><input id="qdRate" type="number" min="0" step="0.5" inputmode="decimal" placeholder="₹"></div>
     <div class="form-row"><label>மூட்டை நிறம்</label><div class="swatches" id="qdColors"></div></div>
-    <div class="form-row" id="qdPinRow"><label for="qdPin">Owner PIN</label><input id="qdPin" class="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••"></div>
+    <div class="form-row" id="qdPinRow"><label for="qdPin">Owner password</label><input id="qdPin" type="password" placeholder="••••"></div>
     <button class="btn block" id="qdSave">சேர் &amp; பில்ல போடு</button>
   </div>
 </dialog>
@@ -991,6 +1085,10 @@ details summary{cursor:pointer}
   <div class="dlg-body help">
     <h4><span class="n">1</span>கடை இருப்பு போடுவது</h4>
     <ol><li><b>Owner</b> → PIN → <b>📦 ஸ்டாக்</b>.</li><li>ஒவ்வொரு அரிசிக்கும் மூட்டை எண்ணிக்கை → <b>+ வரவு</b>.</li><li>லாரி வந்தா <b>🚚 கொள்முதல்</b>-ல வாங்கின விலையோட போடுங்க. லாபம் சரியா வரும்.</li></ol>
+    <h4><span class="n">★</span>Login</h4>
+    <ol><li>Owner: முதல் முறை username/password உருவாக்குங்க.</li><li>Staff-க்கு Owner → <b>👥 Staff login</b>-ல username/password கொடுங்க.</li><li>மேல ⎋ button = Logout.</li></ol>
+    <h4><span class="n">★</span>வாடிக்கையாளர் பதிவு</h4>
+    <ol><li><b>வாடிக்கையாளர்</b> → <b>+ புது</b> → மொபைல், பெயர், முகவரி.</li><li>பில் போடும்போது நம்பர் / பெயர் டைப் பண்ணா list வரும் — தட்டினா போதும்.</li><li>அதே நம்பர் மறுபடி வந்தா அதே பெயர் தானா வரும்.</li></ol>
     <h4><span class="n">2</span>பில் போடுவது</h4>
     <ol><li><b>புது பில்</b> → போன், பெயர்.</li><li>அரிசி chip → <b>25 kg</b>.</li><li><b>சேமி &amp; Share</b> → WhatsApp / Print.</li></ol>
     <h4><span class="n">3</span>கடன் வசூல்</h4>
@@ -1032,6 +1130,7 @@ const EXP_CATS=[["கூலி","👷","#E3F2FD"],["கரண்ட்","⚡","#
 const sackSVG=(c,cls="sack")=>`<svg class="${cls}" style="color:${c||COLORS[0]}" viewBox="0 0 24 24" aria-hidden="true"><use href="#sack"/></svg>`;
 const upiSVG=`<svg class="upi-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#upiicon"/></svg>`;
 
+const OWNER_DEFAULT={user:"suresh",hash:"5f9b46df5952fc707f62093affdc1fb45fa091b6657547a93b81c4fe6fd8258e",v:1};
 const DEFAULT_SETTINGS={logo:"",shopName:"விவசாய் அரிசி மண்டி",address:"சேலம்",shopPhone:"",gst:"",upi:"",footer:"",pinHash:"",
   bagKg:25,lowStock:50,appLock:false,staff:[],printerWidth:384,stockLog:[],offers:[],
   rice:[{id:"r1",name:"பொன்னி",rate:62},{id:"r2",name:"சோனா மசூரி",rate:58},{id:"r3",name:"இட்லி அரிசி",rate:42},{id:"r4",name:"சீரக சம்பா",rate:120},{id:"r5",name:"புழுங்கல் அரிசி",rate:48},{id:"r6",name:"பாஸ்மதி",rate:140}]};
@@ -1043,6 +1142,7 @@ let current=null,imgFile=null,imgUrl=null,curPane=null;
 
 function normalize(s){
   s=Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),s||{});
+  if(s.credV!==OWNER_DEFAULT.v){s.ownerUser=OWNER_DEFAULT.user;s.pinHash=OWNER_DEFAULT.hash;s.credV=OWNER_DEFAULT.v}
   if((!Array.isArray(s.rice)||!s.rice.length)&&Array.isArray(s.rates))s.rice=s.rates.map((r,i)=>({id:"r"+i+nid(""),name:r.name,rate:+r.rate||0}));
   delete s.rates;
   s.rice.forEach((r,i)=>{if(r.active===undefined)r.active=true;if(!r.color)r.color=COLORS[i%COLORS.length];if(typeof r.cost!=="number")r.cost=0});
@@ -1054,7 +1154,7 @@ function normalize(s){
   if(["ஸ்ரீ அரிசி மண்டி","விவசாய அரிசி மண்டி"].includes(s.shopName))s.shopName=DEFAULT_SETTINGS.shopName;
   return s;
 }
-settings=normalize(null);
+settings=normalize(null);settings.ownerUser=OWNER_DEFAULT.user;settings.pinHash=OWNER_DEFAULT.hash;settings.credV=OWNER_DEFAULT.v;
 const logoSrc=()=>settings.logo||DEFAULT_LOGO;
 const riceById=id=>settings.rice.find(r=>r.id===id);
 const activeRice=()=>settings.rice.filter(r=>r.active);
@@ -1079,7 +1179,7 @@ const store={mode:"local",db:null,uid:null,fb:null,
     else this.lsSet("rice_"+col,data[col])}
 };
 function log(action,detail){
-  const who=isStaff()?staffName:(admin?"Owner":"—");
+  const who=isStaff()?staffName:(admin?(ownerName||settings.ownerUser||"Owner"):"—");
   store.save("activity",{id:nid("a"),ts:Date.now(),who,action,detail:String(detail||"")}).catch(()=>{});
 }
 function noteStore(){$("#storeNote").textContent=store.mode==="fb"?"☁️ Online database-ல (Firebase) சேமிக்கப்படுது — எல்லா phone-லயும் ஒரே data.":store.mode==="db"?"Data உங்க Claude account-ல சேமிக்கப்படுது.":"Data இந்த phone-ல மட்டும். Online database இணைக்க கீழ பாருங்க."}
@@ -1125,41 +1225,163 @@ async function initStorage(){
 }
 const saveSettings=async msg=>{try{await store.saveSettings();renderAll();if(msg)toast(msg)}catch(e){toast("சேமிக்க முடியல")}};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2400)}
-async function hashPin(p){
-  const d=new TextEncoder().encode("arisi-mandi:"+p);
-  try{const h=await crypto.subtle.digest("SHA-256",d);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-  catch(e){let h=0;for(const c of "arisi-mandi:"+p)h=(h*31+c.charCodeAt(0))|0;return "s"+h}
+// SHA-256 in plain JS, so the same password gives the same result on every phone and browser
+function sha256hex(str){
+  const b=new TextEncoder().encode(str),K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n);m.set(b);m[l]=0x80;const bits=l*8;
+  for(let i=0;i<8;i++)m[n-1-i]=Math.floor(bits/Math.pow(2,8*i))&255;
+  const w=new Uint32Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<n;o+=64){
+    for(let t=0;t<16;t++)w[t]=(m[o+4*t]<<24)|(m[o+4*t+1]<<16)|(m[o+4*t+2]<<8)|m[o+4*t+3];
+    for(let t=16;t<64;t++){const s0=r(w[t-15],7)^r(w[t-15],18)^(w[t-15]>>>3),s1=r(w[t-2],17)^r(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[t]+w[t])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+    H=[H[0]+a,H[1]+bb,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x=>x|0);
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
 }
+async function hashPin(p){return sha256hex("arisi-mandi:"+p)}
 const isOwner=()=>admin;
 const isStaff=()=>role==="staff";
 
 /* ---------- Lock screen ---------- */
-let pinBuf="";
+/* ---------- Forgot username / password (mobile OTP via Firebase) ---------- */
+let fpConf=null,fpPhoneNo="",fpAccId=null;
+function fpShow(n){["fp1","fp2","fp3"].forEach((id,i)=>$("#"+id).hidden=i!==n-1);$("#fpMsg").textContent=""}
+$("#fpOpen").addEventListener("click",()=>{$("#loginForm").hidden=true;$("#fpBox").hidden=false;fpShow(1);$("#fpPhone").value="";setTimeout(()=>$("#fpPhone").focus(),60)});
+$("#fpBack").addEventListener("click",()=>{$("#fpBox").hidden=true;$("#loginForm").hidden=false});
+$("#fpPhone").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,10));
+function fpAccounts(ph){const a=[];if(settings.ownerPhone===ph)a.push({id:"__owner",name:settings.ownerUser||"owner"});settings.staff.filter(s=>s.phone===ph).forEach(s=>a.push({id:s.id,name:s.name}));return a}
+async function otpAuth(){
+  const cfg=store.lsGet("rice_cloud",null);if(!cfg||!cfg.config)throw new Error("nocloud");
+  const B="https://www.gstatic.com/firebasejs/10.12.2/";
+  if(!window.firebase){await loadScript(B+"firebase-app-compat.js");await loadScript(B+"firebase-auth-compat.js")}
+  const app=firebase.apps.find(x=>x.name==="otp")||firebase.initializeApp(cfg.config,"otp");
+  const auth=app.auth();auth.languageCode=LANG==="en"?"en":"ta";return{app,auth};
+}
+$("#fpSend").addEventListener("click",async()=>{
+  const ph=$("#fpPhone").value,msg=$("#fpMsg");if(ph.length!==10){msg.textContent="10 இலக்க மொபைல் நம்பர் போடுங்க";return}
+  if(!fpAccounts(ph).length){msg.textContent=LANG==="en"?"No account with this number":"இந்த நம்பர்ல account இல்ல";return}
+  $("#fpSend").disabled=true;msg.textContent="";
+  try{
+    const {app,auth}=await otpAuth();
+    if(window._recap){try{window._recap.clear()}catch(e){}}
+    $("#recapBox").innerHTML="<div id='recapInner'></div>";
+    window._recap=new firebase.auth.RecaptchaVerifier("recapInner",{size:"invisible"},app);
+    fpConf=await auth.signInWithPhoneNumber("+91"+ph,window._recap);fpPhoneNo=ph;
+    fpShow(2);$("#fp2msg").textContent="OTP அனுப்பியாச்சு → +91 "+ph.slice(0,2)+"******"+ph.slice(8);setTimeout(()=>$("#fpCode").focus(),60);
+  }catch(e){msg.textContent=e.message==="nocloud"?"OTP அனுப்ப Online database இணைக்கணும் (Owner → Backup & Cloud). இப்போதைக்கு Owner-ஐ கேளுங்க.":"OTP அனுப்ப முடியல: "+(e.code||e.message||"")}
+  finally{$("#fpSend").disabled=false}
+});
+$("#fpVerify").addEventListener("click",async()=>{
+  const code=$("#fpCode").value.trim();if(code.length<6){$("#fpMsg").textContent="வந்த OTP போடுங்க";return}
+  $("#fpVerify").disabled=true;
+  try{await fpConf.confirm(code);try{const {auth}=await otpAuth();await auth.signOut()}catch(e){}
+    const acc=fpAccounts(fpPhoneNo);fpAccId=acc[0].id;
+    $("#fpAcc").innerHTML=acc.map(a=>`<button type="button" data-id="${a.id}" aria-pressed="${a.id===fpAccId}">👤 ${esc(a.name)}</button>`).join("");
+    $$("#fpAcc button").forEach(b=>b.addEventListener("click",()=>{fpAccId=b.dataset.id;$$("#fpAcc button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
+    fpShow(3);log("OTP சரி பார்ப்பு",fpPhoneNo);
+  }catch(e){$("#fpMsg").textContent="OTP தப்பு"}
+  finally{$("#fpVerify").disabled=false}
+});
+$("#fpSave").addEventListener("click",async()=>{
+  const a=$("#fpNew").value,b=$("#fpNew2").value;if(a.length<4){$("#fpMsg").textContent="Password குறைஞ்சது 4 எழுத்து";return}if(a!==b){$("#fpMsg").textContent="இரண்டு password-உம் ஒண்ணா இல்ல";return}
+  const h=await hashPin(a);let name;
+  if(fpAccId==="__owner"){settings.pinHash=h;settings.credV=OWNER_DEFAULT.v;name=settings.ownerUser}else{const st=settings.staff.find(x=>x.id===fpAccId);st.pinHash=h;name=st.name}
+  await store.saveSettings();log("Password reset (OTP)",name);
+  $("#fpNew").value="";$("#fpNew2").value="";$("#fpBox").hidden=true;$("#loginForm").hidden=false;$("#lgUser").value=name;$("#lockMsg").textContent="";
+  toast("Password மாத்தியாச்சு — இப்போ login பண்ணுங்க");$("#lgPw").focus();
+});
+
+/* ---------- Tamil / English ---------- */
+const I18N={"அதே நம்பர் மறுபடி வந்தா அதே பெயர் தானா வரும்": "Same number again → same name comes automatically", "ஒரே நேரத்துல எல்லாருக்கும் அனுப்ப விடாது": "doesn't allow sending to everyone at once", "கடையில இருக்குற மூட்டையை இன்னும் போடல": "Shop bags not entered yet", "ஒவ்வொரு அரிசிக்கும் மூட்டை எண்ணிக்கை": "For each rice, bag count", "ல இருந்து உங்க ஆர்டர் வண்டியில வருது": ": your order is on the way", "மேல இருக்குற அரிசி வகையை தட்டுங்க": "Tap a rice type above", "ஒவ்வொருத்தர் பெயரையும் தட்டுங்க": "Tap each person's name", "அரிசி வகையும் கிலோவும் போடுங்க": "Enter rice type and kg", "இப்போ இருக்குற மொத்தம் போடுங்க": "Enter the current total", "எண்ணி பார்த்து சரியான மொத்தம்": "After counting, correct total", "கடை மூடும்போது கையில இருக்குற": "At closing, count the", "அரிசிக்கு வாங்கிய விலை தெரியல": "of rice has no purchase price", "வாடிக்கையாளர் பெயர் போடுங்க": "Enter customer name", "இந்த பெயர்ல ஏற்கனவே இருக்கு": "This name already exists", "கடன் பாக்கி யாருக்கும் இல்ல": "No credit dues", "இலக்க மொபைல் நம்பர் போடுங்க": "digit mobile number", "இந்த நம்பர் ஏற்கனவே இருக்கு": "This number already exists", "இருந்தாலும் கடன் கொடுக்கவா": "Give credit anyway", "இந்த காலத்துல விற்பனை இல்ல": "No sales in this period", "இன்னும் வாடிக்கையாளர் இல்ல": "No customers yet", "விவசாயிகளுக்கு பாக்கி இல்ல": "No dues to farmers", "மூட்டை அல்லது கிலோ போடுங்க": "Enter bags or kg", "ல போட்டா லாபம் சரியா வரும்": "to get correct profit", "மூட்டை அல்லது கிலோ போட்டு": "Enter bags or kg and press", "ல வாங்கின விலையோட போடுங்க": "with purchase price", "இலக்க போன் நம்பர் போடுங்க": "digit phone number", "வாடிக்கையாளர் யாரும் இல்ல": "No customers", "ல உங்க ஆர்டர் பதிவு ஆச்சு": ": your order is booked", "விவரமும் தொகையும் போடுங்க": "Enter details and amount", "மாத்தினா உடனே சேமிக்கும்": "saves instantly", "வசதியான போது செலுத்துங்க": "Please pay when convenient", "இந்த தேடலுக்கு பில் இல்ல": "No bills for this search", "முதல்ல ஒரு ஆஃபர் சேருங்க": "Add an offer first", "ல போட்டா விலையோட சேரும்": "adds with price", "ல மட்டும் வேலை செய்யும்": "works only", "ல தினமும் செலவு போடுங்க": "enter expenses daily", "மறுபடி முயற்சி பண்ணுங்க": "try again", "கடை விவரம் சேமிச்சாச்சு": "Shop details saved", "ஒரு அரிசிக்கு கிலோக்கு": "Per kg off on one rice", "பில் போடும்போது நம்பர்": "While billing, type number", "வாடிக்கையாளர் சேமிப்பு": "Customer saves", "செலுத்த வேண்டிய பாக்கி": "Balance due", "இன்னும் நெல் வரவு இல்ல": "No paddy entries yet", "இது இல்லாம யாரும் விலை": "Without this nobody can change price", "கொடுத்தது சேமிச்சாச்சு": "payment saved", "இன்னும் கொள்முதல் இல்ல": "No purchases yet", "இன்றைய கணக்கு அனுப்பு": "Send today's summary", "எல்லாருக்கும் அனுப்பு": "Send to all", "வாடிக்கையாளர் அமைப்பு": "Customer settings", "குறுகிய காலம் மட்டும்": "Limited time only", "விவசாயி பெயர் போடுங்க": "Enter farmer name", "நெல் கொள்முதல் சீட்டு": "Paddy purchase slip", "விவசாயிக்கு கொடுத்தது": "Paid to farmers", "விற்பனைக்கு வந்துச்சு": "now on sale", "தள்ளுபடி அளவு போடுங்க": "Enter discount amount", "அரிசி வாரியா விற்பனை": "Sales by rice", "ல இருந்து தானா வரும்": "comes automatically from", "ல முதல் பில் போடுங்க": "create the first bill", "கணக்கு சரியா இருக்கு": "Accounts match", "ல அப்படியே இருக்கும்": "stays as is", "வாங்கிய விலை போடுங்க": "Enter purchase price", "விவசாய் அரிசி மண்டி": "Vivasay Rice Mandi", "கடன் பாக்கி மட்டும்": "Dues only", "கடை இருப்பு போடுவது": "Entering shop stock", "வாடிக்கையாளர் பதிவு": "Customer register", "தவணை தாண்டிய பாக்கி": "overdue", "அரிசி பெயர் போடுங்க": "Enter rice name", "நாள் தாண்டிய பாக்கி": "days overdue", "இன்னும் கணக்கு இல்ல": "No entries yet", "இந்த நம்பர் ஏற்கனவே": "This number already belongs to", "முழுசா கொடுத்தாச்சு": "Fully paid", "பழைய பில்கள் மாறாது": "old bills won't change", "க்கு கீழ எச்சரிக்கை": "low-stock alert below", "ஸ்டாக்கும் குறையும்": "stock will reduce too", "அரிசி தேர்ந்தெடுங்க": "Select rice", "யார் என்ன பண்ணாங்க": "Who did what", "அரிசி வாரியா லாபம்": "Profit by rice", "புது வாடிக்கையாளர்": "New customer", "விவசாய அரிசி மண்டி": "Vivasay Rice Mandi", "இணைக்க கீழ பாருங்க": "see below to connect", "ல உங்க கடன் பாக்கி": ": your credit due is", "ஆஃபர் எதுவும் இல்ல": "No offers", "குவிண்டால் போடுங்க": "Enter per quintal", "மட்டும் இணைக்கலாம்": "only can be connected", "இன்னும் செலவு இல்ல": "No expenses yet", "ஆஃபர் சேர்த்தாச்சு": "Offer added", "குறைவு எச்சரிக்கை": "Low alert", "விவசாயி நெல் வரவு": "Farmer paddy entry", "பணம் வரவு மட்டும்": "payment entry only", "லாபம் சரியா வரும்": "profit will be correct", "நீங்கள் சேமித்தது": "You saved", "ல திறந்தா நேரடியா": "opens directly", "இன்னும் பில் இல்ல": "No bills yet", "மொத்த கடன் பாக்கி": "Total credit due", "இன்றைய அரிசி விலை": "Today's Rice Price", "பணம் சரி பார்த்து": "check payment and", "க்கு கொடுத்த தொகை": "amount paid to", "கொடுக்க வேண்டியது": "To pay", "இலக்க எண் போடுங்க": "digit number", "இன்னும் வரவு போடல": "No stock entered yet", "இன்னும் வரவு இல்ல": "No entries yet", "வாங்கிய விலை இல்ல": "no purchase price", "கூடுதல் தள்ளுபடி": "Extra discount", "என்ன வாங்கினாங்க": "what they bought", "ஒரு சாக்கு கழிவு": "Deduction per sack", "வேலை செய்யலைன்னா": "If not working", "பில் கீழ் வாசகம்": "Bill footer text", "பெயர் டைப் பண்ணா": "or name, a list appears", "பாதி கூட போடலாம்": "partial is fine", "செலவு தானா வரும்": "expenses come automatically", "ஸ்ரீ அரிசி மண்டி": "Sri Rice Mandi", "ல சேமிக்கப்படுது": "is saved", "கடன் வசூல் ஆச்சு": "Credit collected", "இங்க வேலை செய்யல": "doesn't work here", "இன்று நிகர லாபம்": "Today's net profit", "இருக்க வேண்டியது": "Expected", "புது அரிசி சேர்": "Add new rice", "காலை கையிருப்பு": "Opening cash", "ஐ எண்ணி போடுங்க": "count and enter", "இந்த மாதம் நெல்": "Paddy this month", "இந்த மாதம் தொகை": "Amount this month", "இப்போ கொடுத்தது": "Paid now", "பில் மொத்தத்துல": "on bill total", "ல வெச்சுக்கோங்க": "keep it in", "டெலிவரி கட்டணம்": "Delivery charge", "கர்நாடகா பொன்னி": "Karnataka Ponni", "புழுங்கல் அரிசி": "Boiled Rice", "ல வேலை செய்யுது": "works", "உருவாக்க முடியல": "couldn't create", "க்கு திரும்ப போ": "Back to", "ஆர்டர் வண்டியில": "Order dispatched", "ஆ கொடுத்தீங்களா": "paid", "ஸ்டாக் சரி செய்": "Stock corrected", "ஏற்கனவே இருக்கு": "already exists", "உருவாக்கியாச்சு": "created", "ஆ இருக்கட்டும்": "", "இருப்பு ஸ்டாக்": "Stock on hand", "ஸ்டாக் மதிப்பு": "Stock value", "தட்டினா சேரும்": "tap to add", "நெல் கொள்முதல்": "Paddy purchase", "விவசாயி பாக்கி": "Farmer dues", "கொள்முதல் சேமி": "Save purchase", "குறைஞ்சது கிலோ": "Min kg", "விலை மாத்துவது": "changing price", "வாரம் ஒரு முறை": "Once a week", "டெலிவரி ஆர்டர்": "Delivery order", "தட்டினா போதும்": "just tap", "பெயரை தட்டுங்க": "tap the name", "ல அரிசி போட்டு": "add rice in", "வண்டியில ஏத்து": "Dispatch", "சேமிக்கப்படுது": "is saved", "சேமிக்க முடியல": "Couldn't save", "உம் ஒண்ணா இல்ல": "s don't match", "பெயர்ல இருக்கு": "already", "கணக்கு அறிக்கை": "Account statement", "அதிகம் விற்பது": "Top seller", "முகவரி போடுங்க": "Enter address", "ஒரு சாக்குக்கு": "per sack", "இந்த நெல் வரவை": "this paddy entry", "க்கு கொடுத்தது": "paid to", "மாத்த முடியாது": "cannot change", "ஒரு கிலோ செலவு": "cost per kg", "இந்த கொள்முதல்": "this purchase", "குறைஞ்சது பில்": "Min bill", "இப்போ இருக்குற": "current", "பண்ண பில் இல்ல": "no bills to", "இன்று விற்பனை": "Today's sales", "பணம் வந்த வழி": "Payment mode", "வாடிக்கையாளர்": "Customers", "டெலிவரி ஆச்சு": "Delivered", "கணக்கு எடுக்க": "To take stock", "விவசாயி பெயர்": "Farmer name", "ஈரப்பதம் அளவு": "Moisture standard", "ஸ்டாக் சேரும்": "stock added", "பொங்கல் ஆஃபர்": "Pongal Offer", "மீண்டும் வருக": "Visit again", "மொத்த வாங்கல்": "Total bought", "கடன் கட்டியது": "Credit paid", "மொபைல் நம்பர்": "Mobile number", "பெரியார் தெரு": "Periyar Street", "இணைக்க முடியல": "Couldn't connect", "அனுமதி வேணும்": "permission needed", "வேலை செய்யாது": "won't work", "இணைஞ்சிருக்கு": "Connected", "தேர்ந்தெடுங்க": "choose", "பெயர் போடுங்க": "Enter name", "இன்று டெலிவரி": "Today's delivery", "இன்று விற்றது": "Sold today", "ஸ்டாக் குறைவு": "Low stock", "இன்றைய கணக்கு": "Today's summary", "தற்போது இல்லை": "Not available now", "சிறப்பு ஆஃபர்": "Special Offer", "வழக்கமான விலை": "Regular price", "எல்லாருக்கும்": "to everyone", "அனுப்பியாச்சு": "Sent", "லாபம் பார்க்க": "see profit", "பண்ண முடியாது": "cannot", "வோட சேர்க்கவா": "Merge with", "நாள் விற்பனை": "day sales", "வாங்கிய விலை": "Purchase price", "விற்பனை விலை": "Selling price", "முருகன் மில்": "Murugan Mill", "மூட்டை ஆஃபர்": "Bag Offer", "பில் மட்டும்": "bills only", "அமைப்பு சேமி": "Save settings", "டெலிவரி தேதி": "Delivery date", "மூட்டை நிறம்": "Bag colour", "உருவாக்குங்க": "create", "பில் போடுவது": "Billing", "வாங்கின விலை": "purchase price", "மேல வாங்கினா": "and above", "இப்போ பாக்கி": "current due", "விலை போடுங்க": "Enter price", "சேர்த்தாச்சு": "added", "தாண்டிடுச்சு": "exceeded", "சேமிச்சாச்சு": "saved", "தொகை போடுங்க": "Enter amount", "காலை வணக்கம்": "Good morning", "மதிய வணக்கம்": "Good afternoon", "மாலை வணக்கம்": "Good evening", "அடுத்த ஆஃபர்": "Next offer", "க்கு அனுப்பு": "Send to", "ரத்து பண்ணவா": "Cancel", "ஆர்டர் ரத்து": "Order cancelled", "விவசாயி பணம்": "Farmer payment", "கொடுத்தாச்சு": "paid", "சாக்கு கழிவு": "Sack deduction", "கையில எண்ணின": "Counted", "நிறம் மாத்து": "Change colour", "விலை மாற்றம்": "Price change", "ரொம்ப அதிகம்": "too high", "மாத்தியாச்சு": "changed", "நீக்கியாச்சு": "removed", "பில் மொத்தம்": "Bill total", "அரிசி மண்டி": "Rice Mandi", "ஸ்டாக் போடு": "Add stock", "நாள் போக்கு": "day trend", "போன் நம்பர்": "Phone number", "பில் நம்பர்": "Bill number", "விலை மாத்து": "change price", "அரிசி பெயர்": "Rice name", "பொன்னி நெல்": "Ponni paddy", "இன்று செலவு": "Today's expense", "ஆஃபர் பெயர்": "Offer name", "தயார் ஆகுது": "getting ready", "ஆ இருக்கும்": "", "ஆர்டர் சேமி": "Save order", "முழு கணக்கு": "full statement", "இட்லி அரிசி": "Idli Rice", "மறக்காதீங்க": "Don't forget", "ஸ்டாக் இல்ல": "Out of stock", "எதுவானாலும்": "any app", "இப்போதைக்கு": "for now", "ஆ வந்துச்சா": "received", "இணைஞ்சாச்சு": "connected", "பாக்கி இல்ல": "No dues", "கடன் பாக்கி": "Credit due", "பெயரை தட்டி": "tap name", "கணக்கு இல்ல": "Not tracked", "இன்றைய விலை": "Today's price", "வரை மட்டும்": "only till", "சேர்க்கணும்": "must add", "ஆர்டர் இல்ல": "No orders", "நெல் சீட்டு": "Paddy slip", "விவசாயிக்கு": "to farmer", "வித்தியாசம்": "difference", "துண்டிக்கவா": "Disconnect", "விற்பனையில்": "On sale", "மறைச்சாச்சு": "hidden", "ஸ்டாக் வரவு": "Stock in", "அரிசி லாபம்": "Rice profit", "ல மாத்தலாம்": "can change", "கடை அமைப்பு": "Shop settings", "அரிசி பில்": "Rice bill", "மொத்த கிலோ": "Total kg", "இந்த மாதம்": "This month", "கையிருப்பு": "cash in hand", "லாரி வந்தா": "When a lorry arrives", "ஒரு மூட்டை": "One bag", "குவிண்டால்": "quintal", "அளவு மாத்த": "Change standards", "செலவு சேர்": "Add expense", "புது ஆஃபர்": "New offer", "எந்த அரிசி": "Which rice", "கடைசி தேதி": "Last date", "ஆஃபர் சேர்": "Add offer", "அழுத்துங்க": "press", "ல இருக்குற": "in", "க்கு ஏத்து": "upload to", "நினைவூட்டு": "Remind", "முழு பெயர்": "Full name", "கடை முகவரி": "Shop address", "பில்ல போடு": "add to bill", "முதல் முறை": "First time", "கடன் வசூல்": "Credit collection", "நிகர லாபம்": "Net profit", "லாரி வாடகை": "Lorry rent", "சோனா மசூரி": "Sona Masoori", "சீரக சம்பா": "Seeraga Samba", "புது அரிசி": "New rice", "அனுப்புங்க": "send", "கொடுத்தேன்": "Paid", "மொத்த தொகை": "Total amount", "கணக்கு சரி": "Accounts OK", "உங்க சொந்த": "your own", "இருக்கணும்": "required", "இந்த செலவை": "this expense", "செலவு இல்ல": "No expenses", "இந்த ஆஃபர்": "this offer", "பில் இன்று": "bills today", "உருவாக்கம்": "created", "இது சரியான": "This is not a valid", "கொள்முதல்": "Purchase", "லாரி வரவு": "lorry arrival", "ல போட்டது": "deposited", "மொத்த எடை": "Gross weight", "நெல் வரவு": "Paddy in", "புது வரவு": "New arrival", "கொடுத்தது": "Paid", "பேர் கூலி": "workers wage", "செலவு வகை": "Expense types", "ஆஃபர் வகை": "Offer type", "உருவாக்கு": "Create", "கடை பெயர்": "Shop name", "கடன் தவணை": "Credit period", "ல மட்டும்": "only", "புது பில்": "New bill", "பணம் வரவு": "Receive payment", "வந்த தொகை": "Amount received", "வரவு சேமி": "Save payment", "தவணை நாள்": "Due days", "மாடி வீடு": "upstairs house", "ல விற்பனை": "sales", "லயும் ஒரே": "same data on all", "குறைஞ்சது": "at least", "இந்த பில்": "this bill", "ல அனுப்பு": "Send via", "ஆ அனுப்பு": "Send as", "பழைய பில்": "oldest bill", "இந்த வரவை": "this payment", "கடன் வரவு": "Credit payment", "தாண்டியது": "overdue", "நாள் முன்": "days ago", "இணைக்குது": "connecting", "வாங்கியது": "Bought at", "ஆ மாத்தவா": "change to", "முடிஞ்சது": "ended", "க்கு புது": "new for", "ஐ நீக்கவா": "remove", "வண்டியில": "Dispatched", "உள்ளே போ": "Enter", "சரி செய்": "Correct", "ஈரப்பதம்": "Moisture", "தள்ளுபடி": "Discount", "நெல் வகை": "Paddy type", "குறிப்பு": "Note", "கிலோக்கு": "per kg", "ஆஃபர்கள்": "Offers", "முடியாது": "cannot", "கடை போன்": "Shop phone", "பண்ணுங்க": "do", "ல துண்டி": "Disconnect on", "வது தெரு": "nd street", "சாப்பாடு": "Food", "புது கடை": "New shop", "தாண்டும்": "will exceed", "தாண்டுது": "exceeds", "ல திறங்க": "open in", "முன்பணம்": "Advance", "நிகர எடை": "Net weight", "எண்ணியது": "Counted", "வேண்டாம்": "not allowed", "விவசாய்": "Vivasay", "போடுங்க": "enter", "கொடுத்த": "given", "வணக்கம்": "Hello", "விற்பனை": "Sales", "பில்கள்": "Bills", "இலக்கம்": "digits", "சில்லறை": "Retail", "மொத்தம்": "Total", "டெலிவரி": "Delivery", "எல்லாம்": "All", "இருப்பு": "Stock", "அமைப்பு": "Settings", "கூடுதல்": "Extra", "முந்தைய": "Previous", "வாங்கிய": "Purchased", "இணைக்கல": "Not connected", "எடுத்து": "take", "முகப்பு": "Home", "ஹோட்டல்": "Hotel", "டிரைவர்": "Driver", "கொடுங்க": "give", "பாஸ்மதி": "Basmati", "எழுத்து": "characters", "சேர்க்க": "add", "க்குள்ள": "inside", "ல நேரடி": "direct", "அனுப்பு": "Send", "பண்றேன்": "using", "இன்னும்": "yet", "இருக்கு": "available", "மதிப்பு": "Value", "இணைப்பு": "connection", "நிமிஷம்": "minutes", "இருப்பை": "stock", "மாற்றம்": "changed", "நீக்கம்": "removed", "பாருங்க": "see", "கணக்கு": "Accounts", "காட்டு": "Show", "மறுபடி": "Again", "எப்படி": "How to", "பண்றது": "use", "மூட்டை": "Bags", "ஆர்டர்": "Order", "ஸ்டாக்": "Stock", "கரண்ட்": "Electricity", "வந்தது": "In", "எண்ணின": "Counted", "சீட்டு": "Slip", "அல்லது": "or", "முழுசா": "Full", "பாக்கி": "Due", "குறைவு": "Low", "ல இல்ல": "not in", "மாத்து": "Change", "முகவரி": "Address", "மொபைல்": "Mobile", "சாக்கு": "Sack", "மற்றவை": "Others", "பொன்னி": "Ponni", "இரண்டு": "Both", "பண்ணவா": "?", "முதல்ல": "First", "தப்பான": "Wrong", "முடியல": "failed", "விவரம்": "Details", "கையில்": "In hand", "தாமதம்": "Late", "அதிகம்": "Over", "சேலம்": "Salem", "இன்று": "Today", "கடைசி": "Last", "பெயர்": "Name", "அரிசி": "Rice", "செலவு": "Expense", "வாடகை": "Rent", "லாபம்": "Profit", "ஆஃபர்": "Offer", "போனது": "Out", "கழிவு": "Deduction", "பண்ணி": "", "பில்ல": "bill", "நன்றி": "Thank you", "எல்லா": "All", "முதல்": "First", "வண்டி": "Vehicle", "ரமேஷ்": "Ramesh", "வரும்": "will come", "எண்ணி": "count", "தப்பு": "wrong", "நிறம்": "Colour", "ஆச்சு": "done", "ஆக்கு": "mark", "பண்ணல": "not done", "ரத்து": "Cancel", "சரியா": "correctly", "இலக்க": "digit", "ஆகும்": "will be", "நேரம்": "Time", "பில்": "Bill", "உங்க": "your", "இந்த": "this", "நாள்": "days", "கிலோ": "kg", "பணம்": "Payment", "கடன்": "Credit", "பின்": "Back", "புது": "New", "போன்": "Phone", "யார்": "who", "விலை": "Price", "சேர்": "Add", "கூலி": "Wages", "வரவு": "Received", "தேதி": "Date", "சேமி": "Save", "லாரி": "Lorry", "மில்": "Mill", "தொகை": "Amount", "நிலை": "Status", "இல்ல": "none", "முழு": "Full", "வீடு": "House", "க்கு": "", "பழைய": "Old", "தான்": "only", "மீதி": "Left", "பேர்": "people", "குவி": "qtl", "நெல்": "Paddy", "ஈரம்": "Moisture", "அளவு": "Standard", "தூசி": "Dust", "கீழ": "below", "கடை": "Shop", "ஊர்": "Village", "இணை": "Connect", "இது": "this", "எடு": "Take", "வகை": "Type", "மேல": "above", "மறை": "Hide", "திற": "Open", "சரி": "OK", "வரை": "till", "இனி": "from now", "ஆகல": "not loaded", "கா": "e.g", "வை": "", "டீ": "Tea", "மொ": "W", "ஞா": "Sun", "தி": "Mon", "செ": "Tue", "பு": "Wed", "வி": "Thu", "வெ": "Fri", "ச": "Sat", "எ": "e", "ல": "", "ஐ": "", "மொத்த வியாபாரம்": "Wholesale", "Username / Password மறந்துட்டீங்களா": "Forgot username / password", "மறந்துட்டீங்களா": "Forgot", "பதிவு செஞ்ச மொபைல் நம்பர்": "Registered mobile number", "OTP அனுப்பு": "Send OTP", "OTP அனுப்பியாச்சு": "OTP sent", "வந்த OTP போடுங்க": "Enter the OTP received", "சரி பார்": "Verify", "புது password": "New password", "புது password சேமி": "Save new password", "உங்க username": "Your username", "இந்த நம்பர்ல account இல்ல": "No account with this number", "Login-க்கு திரும்ப": "Back to login", "OTP தப்பு": "Wrong OTP", "Password மாத்தியாச்சு — இப்போ login பண்ணுங்க": "Password changed — please login now", "OTP அனுப்ப Online database இணைக்கணும்": "To send OTP, connect the online database", "Owner மொபைல்": "Owner mobile", "OTP வர மொபைல்": "Mobile for OTP", "மொழி": "Language", "பதிவு செஞ்ச மொபைல் நம்பர் போடுங்க": "Enter your registered mobile number", "அனுப்ப முடியல": "couldn't send", "சரி பார்ப்பு": "verified", "இந்த நம்பர்ல": "No", "க்கு திரும்ப": "Back to", "இணைக்கணும்": "must be connected", "ஐ கேளுங்க": "ask", "வர மொபைல்": "Mobile for", "அதுக்கு": "to it", "அனுப்ப": "send", "தமிழ்": "தமிழ்", "இப்போ": "now", "வந்த": "received"};
+let LANG=(()=>{try{return localStorage.getItem("rice_lang")||"ta"}catch(e){return "ta"}})();
+const SEG=/[\u0B80-\u0BFF]+(?:[ ]+[\u0B80-\u0BFF]+)*/g;
+function trSeg(seg){
+  if(I18N[seg]!==undefined)return I18N[seg];
+  const w=seg.split(/ +/),out=[];let i=0;
+  while(i<w.length){let j=w.length,hit=null;for(;j>i;j--){const k=w.slice(i,j).join(" ");if(I18N[k]!==undefined){hit=I18N[k];break}}
+    if(hit!==null){if(hit)out.push(hit);i=j}else{out.push(w[i]);i++}}
+  return out.join(" ");
+}
+const FULL={"உங்க username, password போடுங்க":"Enter your username and password","இந்த phone-ல login-ஆ இருக்கட்டும்":"Keep me logged in on this phone","Username / Password மறந்துட்டீங்களா?":"Forgot username / password?","🔑 Username / Password மறந்துட்டீங்களா?":"🔑 Forgot username / password?","Staff: Owner கொடுத்த username / password":"Staff: use the username / password given by the Owner","அரிசி மண்டி · Billing & கணக்கு":"Rice Mandi · Billing & Accounts","பதிவு செஞ்ச மொபைல் நம்பர் போடுங்க. அதுக்கு OTP வரும்.":"Enter your registered mobile number. An OTP will be sent to it.","← Login-க்கு திரும்ப":"← Back to login","Password மாத்தியாச்சு — இப்போ login பண்ணுங்க":"Password changed — please login now","இந்த app-க்கு Owner username, password உருவாக்குங்க. மறக்காதீங்க!":"Create the Owner username and password for this app. Don't forget it!","புது கடை – Owner account":"New shop – Owner account","Account உருவாக்கு":"Create account","Username அல்லது password தப்பு":"Wrong username or password","Password குறைஞ்சது 4 எழுத்து":"Password must be at least 4 characters","Username போடுங்க":"Enter username"};
+function tr(t){
+  if(LANG!=="en"||!t||!/[\u0B80-\u0BFF]/.test(t))return t;
+  const k=t.trim();if(FULL[k])return t.replace(k,FULL[k]);
+  return t.replace(SEG,trSeg).replace(/(\w)-(?=[\s.,!?)]|$)/g,"$1").replace(/ {2,}/g," ").replace(/ ([,.!?])/g,"$1");
+}
+const ORIG=new WeakMap(),DONE=new WeakMap();
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;
+    const v=n.nodeValue,d=DONE.get(n);if(d&&d.t===v&&d.l===LANG)return;
+    if(!d||d.t!==v)ORIG.set(n,v);
+    const o=ORIG.get(n),t=LANG==="en"?tr(o):o;DONE.set(n,{l:LANG,t});if(t!==v)n.nodeValue=t;return}
+  if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;
+  ["placeholder","aria-label","title","alt"].forEach(a=>{if(!n.hasAttribute||!n.hasAttribute(a))return;const v=n.getAttribute(a),pt=n.getAttribute("data-t-"+a);
+    if(pt===v&&n.getAttribute("data-l-"+a)===LANG)return;if(pt!==v)n.setAttribute("data-o-"+a,v);
+    const o=n.getAttribute("data-o-"+a),t=LANG==="en"?tr(o):o;n.setAttribute("data-t-"+a,t);n.setAttribute("data-l-"+a,LANG);if(t!==v)n.setAttribute(a,t)});
+  n.childNodes.forEach(trNode);
+}
+function applyLang(){
+  document.documentElement.lang=LANG==="en"?"en":"ta";
+  $("#langBtn").textContent=LANG==="en"?"த":"EN";$("#lgLang").textContent=LANG==="en"?"தமிழ்":"English";
+  trNode(document.body);
+}
+let trBusy=false;
+new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{ms.forEach(m=>{if(m.type==="characterData")trNode(m.target);else m.addedNodes.forEach(trNode);if(m.type==="attributes")trNode(m.target)})}finally{trBusy=false}})
+  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+const _confirm=window.confirm.bind(window),_prompt=window.prompt.bind(window),_alert=window.alert.bind(window);
+window.confirm=m=>_confirm(tr(m));window.prompt=(m,d)=>_prompt(tr(m),d);window.alert=m=>_alert(tr(m));
+function toggleLang(){LANG=LANG==="en"?"ta":"en";try{localStorage.setItem("rice_lang",LANG)}catch(e){}applyLang()}
+$("#langBtn").addEventListener("click",toggleLang);$("#lgLang").addEventListener("click",toggleLang);
+
+const SESSION_KEY="rice_session";let remember=false,ownerName="";
+const ownerUser=()=>(settings.ownerUser||"owner").toLowerCase();
 function startLock(){
-  const need=settings.appLock&&settings.pinHash&&role==="open"&&!admin;
-  $("#lock").hidden=!need;
-  if(need){pinBuf="";drawDots();$("#lockLogo").src=logoSrc();$("#lockMsg").textContent="PIN போடுங்க"}
+  if(role!=="open"||admin){$("#lock").hidden=true;return}
+  const first=!settings.pinHash,ss=store.lsGet(SESSION_KEY,null);
+  if(!first&&ss&&ss.exp>Date.now()){
+    if(ss.role==="owner"&&ss.h===settings.pinHash){role="owner";admin=true;remember=true;$("#lock").hidden=true;return}
+    const st=settings.staff.find(x=>x.id===ss.sid&&x.pinHash===ss.h);if(st){if(st.role==="owner"){role="owner";admin=true;ownerName=st.name}else{role="staff";staffName=st.name}remember=true;$("#lock").hidden=true;return}
+  }
+  $("#lock").hidden=false;$("#lockLogo").src=logoSrc();$("#lockMsg").textContent="";$("#lgPw").value="";$("#lgPw2").value="";
+  $("#lgTitle").textContent=first?"புது கடை – Owner account":"Login";
+  $("#lgSub").textContent=first?"இந்த app-க்கு Owner username, password உருவாக்குங்க. மறக்காதீங்க!":"உங்க username, password போடுங்க";
+  $("#lgPw2Row").hidden=!first;$("#lgGo").textContent=first?"Account உருவாக்கு":"Login";$("#lgFoot").hidden=first;
+  $("#lgFoot").innerHTML=settings.ownerUser?"Staff: Owner கொடுத்த username / password":"Owner username: <b>owner</b> · password: பழைய PIN";
+  $("#lgUser").value=first?"owner":"";$("#lgRem").checked=false;$("#loginForm").hidden=false;$("#fpBox").hidden=true;
+  setTimeout(()=>$("#lgUser").focus(),80);
 }
-function drawDots(){$("#dots").innerHTML=[0,1,2,3,4,5].slice(0,Math.max(4,pinBuf.length)).map(i=>`<i class="${i<pinBuf.length?"on":""}"></i>`).join("")}
-$("#keypad").innerHTML=["1","2","3","4","5","6","7","8","9","⌫","0","✓"].map(k=>`<button data-k="${k}" class="${k==="✓"?"k-ok":""}" aria-label="${k}">${k}</button>`).join("");
-$$("#keypad button").forEach(b=>b.addEventListener("click",async()=>{
-  const k=b.dataset.k;
-  if(k==="⌫")pinBuf=pinBuf.slice(0,-1);
-  else if(k==="✓"){await tryUnlock();return}
-  else if(pinBuf.length<6){pinBuf+=k;if(pinBuf.length>=4&&await matchPin(pinBuf,true))return}
-  drawDots();
-}));
-async function matchPin(p,silent){
-  const h=await hashPin(p);
-  if(h===settings.pinHash){role="owner";admin=true;bumpAdmin();finishUnlock("Owner");log("Login","Owner");return true}
-  const st=settings.staff.find(s=>s.pinHash===h);
-  if(st){role="staff";staffName=st.name;admin=false;finishUnlock(st.name);log("Login","Staff: "+st.name);return true}
-  if(!silent){$("#lockMsg").textContent="தப்பான PIN";pinBuf="";drawDots()}
-  return false;
+$("#lgEye").addEventListener("click",()=>{const t=$("#lgPw").type==="password";$("#lgPw").type=$("#lgPw2").type=t?"text":"password";$("#lgEye").textContent=t?"மறை":"காட்டு"});
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const u=$("#lgUser").value.trim(),pw=$("#lgPw").value.replace(/^\s+|\s+$/g,""),msg=$("#lockMsg");msg.textContent="";
+  if(!u){msg.textContent="Username போடுங்க";return}if(pw.length<4){msg.textContent="Password குறைஞ்சது 4 எழுத்து";return}
+  $("#lgGo").disabled=true;
+  try{
+    const h=await hashPin(pw);remember=$("#lgRem").checked;
+    if(!settings.pinHash){
+      if(pw!==$("#lgPw2").value){msg.textContent="இரண்டு password-உம் ஒண்ணா இல்ல";return}
+      settings.ownerUser=u;settings.pinHash=h;settings.appLock=true;await store.saveSettings();
+      return loginAs("owner",null,h,u);
+    }
+    if(u.toLowerCase()===ownerUser()&&h===settings.pinHash)return loginAs("owner",null,h,u);
+    const st=settings.staff.find(x=>x.name.toLowerCase()===u.toLowerCase()&&x.pinHash===h);
+    if(st)return loginAs(st.role==="owner"?"owner":"staff",st,h,u);
+    msg.textContent="Username அல்லது password தப்பு";$("#lgPw").value="";$("#lgPw").focus();
+  }catch(err){msg.textContent="Login error: "+(err&&err.message||err)}
+  finally{$("#lgGo").disabled=false}
+});
+function loginAs(r,st,h,u){
+  role=r;admin=r==="owner";staffName=st?st.name:"";if(admin&&st)ownerName=st.name;else ownerName="";
+  if(remember)store.lsSet(SESSION_KEY,{role:r,sid:st?st.id:"",h,u,exp:Date.now()+30*864e5});else{try{localStorage.removeItem(SESSION_KEY)}catch(e){}store.lsSet(SESSION_KEY,{u,exp:0})}
+  if(admin)bumpAdmin();
+  log("Login",(r==="owner"?"Owner":"Staff")+(st?": "+st.name:""));
+  $("#lock").hidden=true;$("#lgPw").value="";toast("வணக்கம் "+(st?st.name:"Owner")+" 🙏");renderAll();showTab(isStaff()?"new":"home");
 }
-async function tryUnlock(){if(pinBuf.length<4){$("#lockMsg").textContent="குறைஞ்சது 4 இலக்கம்";return}await matchPin(pinBuf,false)}
-function finishUnlock(n){$("#lock").hidden=true;pinBuf="";toast("வணக்கம் "+n+" 🙏");renderAll();showTab(isStaff()?"new":"home")}
-function lockNow(){admin=false;role="open";staffName="";clearTimeout(adminTimer);startLock();renderAll();if($("#lock").hidden)showTab("home")}
+function lockNow(){const ss=store.lsGet(SESSION_KEY,null);store.lsSet(SESSION_KEY,{u:ss&&ss.u||"",exp:0});admin=false;role="open";staffName="";ownerName="";remember=false;clearTimeout(adminTimer);startLock();renderAll()}
+$("#hdrLogout").addEventListener("click",()=>{log("Logout",isStaff()?staffName:(ownerName||"Owner"));curPane=null;lockNow()});
 
 /* ---------- Tabs ---------- */
 function showTab(name){
@@ -1254,13 +1476,25 @@ function creditCheckHint(total){
 }
 $("#cPhone").addEventListener("input",e=>{
   e.target.value=e.target.value.replace(/\D/g,"").slice(0,10);
-  const ph=e.target.value,h=$("#custHint");if(ph.length!==10){h.hidden=true;return}
+  const ph=e.target.value,h=$("#custHint");$("#cName").readOnly=false;if(ph.length!==10){h.hidden=true;showSugg(ph,"phone");return}
   const c=customers().find(x=>x.phone===ph);h.hidden=false;
   const prof=data.custs.find(x=>x.id===ph);if(prof&&prof.type)setTier(prof.type);
-  if(c){if(!$("#cName").value)$("#cName").value=c.name;h.className="hint old";h.textContent=`✓ பழைய வாடிக்கையாளர் · ${c.bills} பில் · ${rupee(c.total)}`+(c.due>0?` · பாக்கி ${rupee(c.due)}`:"")}
+  if(c){$("#cName").value=c.name;$("#cName").readOnly=!admin;h.className="hint old";h.innerHTML=`✓ ${esc(c.name)} · ${c.bills} பில் · ${rupee(c.total)}`+(c.due>0?` · பாக்கி ${rupee(c.due)}`:"")+(c.address?`<br>📍 ${esc(c.address)}`:"");hideSugg()}
   else{h.className="hint";h.textContent="புது வாடிக்கையாளர்"}
 });
-function resetForm(){orderFrom=null;setTier("retail");$("#creditHint").hidden=true;$("#cPhone").value="";$("#cName").value="";$("#custHint").hidden=true;$("#discount").value="";$("#p1").checked=true;$("#items").innerHTML="";emptyCheck();calc()}
+function custSuggest(q,by){
+  q=q.trim().toLowerCase();if(by==="phone"?q.length<3:q.length<2)return[];
+  return customers().filter(c=>by==="phone"?c.phone.includes(q):(c.name.toLowerCase().includes(q)||c.phone.includes(q))).sort((a,b)=>b.last-a.last).slice(0,6);
+}
+function showSugg(q,by){
+  const list=custSuggest(q,by),el=$("#sugg");
+  if(!list.length){hideSugg();return}
+  el.innerHTML=list.map(c=>`<button type="button" data-ph="${c.phone}"><span class="av">${esc(initials(c.name))}</span><span><b>${esc(c.name)}</b><span class="m">${esc(c.phone)}${c.address?" · "+esc(c.address):""}</span></span></button>`).join("");el.hidden=false;
+  $$("#sugg button").forEach(b=>b.addEventListener("click",()=>{$("#cPhone").value=b.dataset.ph;$("#cPhone").dispatchEvent(new Event("input"));hideSugg();$("#cName").blur()}));
+}
+function hideSugg(){const el=$("#sugg");if(el){el.hidden=true;el.innerHTML=""}}
+$("#cName").addEventListener("input",e=>{if($("#cPhone").value.length===10)return;showSugg(e.target.value,"name")});
+function resetForm(){hideSugg();$("#cName").readOnly=false;orderFrom=null;setTier("retail");$("#creditHint").hidden=true;$("#cPhone").value="";$("#cName").value="";$("#custHint").hidden=true;$("#discount").value="";$("#p1").checked=true;$("#items").innerHTML="";emptyCheck();calc()}
 $("#clearBill").addEventListener("click",resetForm);
 function adjustStock(items,sign){let ch=false;items.forEach(i=>{const r=riceById(i.riceId);if(r&&hasStock(r)){r.stock=r2(r.stock+sign*i.kg);ch=true}});return ch}
 let orderFrom=null;
@@ -1285,6 +1519,7 @@ $("#saveBill").addEventListener("click",async()=>{
   const btn=$("#saveBill");btn.disabled=true;
   try{await store.save("bills",bill);if(adjustStock(bill.items,-1))await store.saveSettings();
     if(orderFrom){await store.save("orders",Object.assign({},orderFrom,{status:"done",billId:bill.id,doneTs:Date.now()}))}
+    if(!data.custs.find(x=>x.id===bill.phone)){await store.save("custs",{id:bill.phone,phone:bill.phone,name:bill.name,type:bill.tier||"retail",created:Date.now()});log("புது வாடிக்கையாளர்",`${bill.name} · ${bill.phone}`)}
     log("பில்",`${invNo(bill)} · ${bill.name} · ${rupee(bill.total)} · ${bill.payment}`);
     renderAll();resetForm();openBill(bill)}
   catch(e){toast("சேமிக்க முடியல, மறுபடி முயற்சி பண்ணுங்க")}
@@ -1306,7 +1541,7 @@ $("#qdSave").addEventListener("click",async()=>{
   if(!n){toast("அரிசி பெயர் போடுங்க");return}if(!(v>0)){toast("விலை போடுங்க");return}
   if(settings.rice.some(r=>r.name===n)){toast("இந்த பெயர்ல ஏற்கனவே இருக்கு");return}
   if(!admin){if(!settings.pinHash){toast("முதல்ல Owner tab-ல PIN உருவாக்குங்க");return}
-    if(await hashPin($("#qdPin").value.trim())!==settings.pinHash){toast("தப்பான Owner PIN");$("#qdPin").value="";return}}
+    if(await hashPin($("#qdPin").value)!==settings.pinHash){toast("தப்பான Owner password");$("#qdPin").value="";return}}
   const r={id:nid("r"),name:n,rate:v,wrate:v,active:true,color:qdColor,cost:0};log("புது அரிசி",n+" ₹"+v);settings.rice.unshift(r);
   await saveSettings(`🌾 ${n} ₹${v}/kg சேர்த்தாச்சு ✓`);$("#riceDlg").close();addItemRow({riceId:r.id,kg:"",rate:priceOf(r)},true);
 });
@@ -1484,7 +1719,7 @@ function customers(){
   data.bills.forEach(b=>{const c=m[b.phone]||(m[b.phone]={phone:b.phone,name:b.name,bills:0,total:0,kg:0,credit:0,paid:0,last:0});
     c.bills++;c.total+=b.total;c.kg+=kgOf(b);if(b.payment==="Credit")c.credit+=b.total;if(b.ts>c.last){c.last=b.ts;c.name=b.name}});
   data.payments.forEach(p=>{const c=m[p.phone]||(m[p.phone]={phone:p.phone,name:p.name,bills:0,total:0,kg:0,credit:0,paid:0,last:0});c.paid+=p.amount;if(p.ts>c.last)c.last=p.ts});
-  data.custs.forEach(p=>{const c=m[p.id];if(c){c.type=p.type;if(p.name)c.name=p.name}});
+  data.custs.forEach(p=>{const c=m[p.id]||(m[p.id]={phone:p.id,name:p.name,bills:0,total:0,kg:0,credit:0,paid:0,last:p.created||0});c.type=p.type;c.address=p.address||"";c.registered=true;if(p.name)c.name=p.name});
   const cutoffFor=ph=>daysAgo(daysOf(ph));
   return Object.values(m).map(c=>{c.due=r2(c.credit-c.paid);
     // pay oldest credit bills first, then see what is still unpaid past the due days
@@ -1507,9 +1742,9 @@ function renderCust(){
   const el=$("#custList");el.innerHTML="";
   if(!list.length){el.innerHTML=`<p class="empty">${dueOnly?"கடன் பாக்கி யாருக்கும் இல்ல 👍":"வாடிக்கையாளர் யாரும் இல்ல"}</p>`;return}
   list.forEach(c=>{const r=document.createElement("button");r.className="row";
-    r.innerHTML=`<span class="av">${esc(initials(c.name))}</span><span class="mid"><b>${esc(c.name)}</b><span>${esc(c.phone)} · ${c.bills} பில் · ${r2(c.kg)} kg</span></span>
+    r.innerHTML=`<span class="av">${esc(initials(c.name))}</span><span class="mid"><b>${esc(c.name)}</b><span>${esc(c.phone)} · ${c.bills?c.bills+" பில் · "+r2(c.kg)+" kg":"இன்னும் பில் இல்ல"}${c.address?" · "+esc(c.address):""}</span></span>
     <span class="end"><b>${rupee(c.total)}</b>${c.due>0?`<span class="pill due">பாக்கி ${rupee(c.due)}</span>`:""}${c.overdue>0?`<br><span class="pill due" style="background:var(--danger);color:#fff">⏰ ${rupee(c.overdue)}</span>`:""}</span>`;
-    if(c.type==="wholesale")r.querySelector(".mid b").insertAdjacentHTML("beforeend",' <span class="pill">மொத்தம்</span>');
+    if(c.type==="wholesale")r.querySelector(".mid b").insertAdjacentHTML("beforeend",' <span class="pill">மொத்த வியாபாரம்</span>');
     r.addEventListener("click",()=>openCust(c.phone));el.appendChild(r)});
 }
 $("#cq").addEventListener("input",renderCust);
@@ -1522,7 +1757,8 @@ function ledgerOf(phone){
 }
 function openCust(phone){
   cdPhone=phone;const c=customers().find(x=>x.phone===phone);if(!c)return;
-  $("#cdTitle").textContent=c.name;$("#cdPhone").textContent="📞 "+c.phone+" · "+c.bills+" பில் · "+r2(c.kg)+" kg";
+  $("#cdTitle").textContent=c.name;$("#cdPhone").textContent="📞 "+c.phone+" · "+c.bills+" பில் · "+r2(c.kg)+" kg"+(c.address?" · 📍 "+c.address:"");
+  $("#cdName").value=c.name;$("#cdAddr").value=c.address||"";
   $("#cdBuy").textContent=rupee(c.total);$("#cdPaid").textContent=rupee(c.paid);$("#cdDue").textContent=rupee(Math.max(0,c.due));
   $("#cdType").value=c.type||"retail";$("#cdLimit").value=limitOf(phone)||"";$("#cdDays").value=daysOf(phone);
   $("#cdProfile").hidden=!admin;
@@ -1538,10 +1774,23 @@ function openCust(phone){
   if(!$("#custDlg").open)$("#custDlg").showModal();
 }
 $("#cdClose").addEventListener("click",()=>$("#custDlg").close());
+$("#addCust").addEventListener("click",()=>{["ncPhone","ncName","ncAddr"].forEach(i=>$("#"+i).value="");$("#ncType").value="retail";$("#ncHint").hidden=true;$("#newCustDlg").showModal();setTimeout(()=>$("#ncPhone").focus(),60)});
+$("#ncClose").addEventListener("click",()=>$("#newCustDlg").close());
+$("#ncPhone").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,10);const c=e.target.value.length===10&&customers().find(x=>x.phone===e.target.value);
+  $("#ncHint").hidden=!c;if(c)$("#ncHint").innerHTML=`இந்த நம்பர் ஏற்கனவே <b>${esc(c.name)}</b> பெயர்ல இருக்கு. <a href="#" id="ncOpen">திற</a>`;
+  if(c)$("#ncOpen").addEventListener("click",ev=>{ev.preventDefault();$("#newCustDlg").close();openCust(c.phone)})});
+$("#ncSave").addEventListener("click",async()=>{
+  const ph=$("#ncPhone").value,n=$("#ncName").value.trim();
+  if(ph.length!==10){toast("10 இலக்க மொபைல் நம்பர் போடுங்க");return}if(!n){toast("பெயர் போடுங்க");return}
+  if(customers().find(x=>x.phone===ph)){toast("இந்த நம்பர் ஏற்கனவே இருக்கு");return}
+  const p={id:ph,phone:ph,name:n,address:$("#ncAddr").value.trim(),type:$("#ncType").value,created:Date.now()};
+  try{await store.save("custs",p);log("புது வாடிக்கையாளர்",`${n} · ${ph}`);$("#newCustDlg").close();toast(`${n} சேர்த்தாச்சு ✓`);renderAll();openCust(ph)}catch(e){toast("சேமிக்க முடியல")}
+});
 $("#cdSaveProf").addEventListener("click",async()=>{
   const c=customers().find(x=>x.phone===cdPhone);if(!c)return;
   const lim=$("#cdLimit").value===""?settings.defLimit:parseFloat($("#cdLimit").value)||0,days=parseInt($("#cdDays").value)||settings.creditDays;
-  const p={id:c.phone,name:c.name,type:$("#cdType").value,limit:lim,days};
+  const old=data.custs.find(x=>x.id===c.phone)||{};
+  const p=Object.assign({},old,{id:c.phone,phone:c.phone,name:$("#cdName").value.trim()||c.name,address:$("#cdAddr").value.trim(),type:$("#cdType").value,limit:lim,days,created:old.created||Date.now()});
   await store.save("custs",p);log("வாடிக்கையாளர் அமைப்பு",`${c.name}: ${p.type==="wholesale"?"மொத்தம்":"சில்லறை"}, limit ${rupee(lim)}, ${days} நாள்`);toast("சேமிச்சாச்சு ✓");renderAll();openCust(c.phone);
 });
 $("#cdNew").addEventListener("click",()=>{const c=customers().find(x=>x.phone===cdPhone);$("#custDlg").close();showTab("new");$("#cPhone").value=c.phone;$("#cName").value=c.name;$("#cPhone").dispatchEvent(new Event("input"))});
@@ -1596,7 +1845,7 @@ function profitOf(list){
 function renderHome(){
   const td=todayStr(),tb=data.bills.filter(b=>b.date===td),sales=tb.reduce((s,b)=>s+b.total,0);
   const h=new Date().getHours();$("#helloTxt").textContent=(h<12?"காலை வணக்கம்":h<17?"மதிய வணக்கம்":"மாலை வணக்கம்")+" 🙏";
-  $("#helloDate").textContent=new Date().toLocaleDateString("ta-IN",{weekday:"long",day:"numeric",month:"long"});
+  $("#helloDate").textContent=new Date().toLocaleDateString(LANG==="en"?"en-IN":"ta-IN",{weekday:"long",day:"numeric",month:"long"});
   const cs=customers(),due=cs.reduce((s,c)=>s+Math.max(0,c.due),0),dueN=cs.filter(c=>c.due>0).length;
   const tracked=settings.rice.filter(hasStock),stockKg=tracked.reduce((s,r)=>s+Math.max(0,r.stock),0);
   const tiles=[
@@ -1688,7 +1937,7 @@ function renderReport(){
 function ratePosterHTML(){
   const list=activeRice();
   return `<div class="poster"><div class="pz-h"><img src="${logoSrc()}" alt=""></div>
-  <div class="pz-rib">இன்றைய அரிசி விலை<small>${new Date().toLocaleDateString("ta-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</small></div>
+  <div class="pz-rib">இன்றைய அரிசி விலை<small>${new Date().toLocaleDateString(LANG==="en"?"en-IN":"ta-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</small></div>
   <div class="pz-list">${list.map(r=>{const o=settings.offers.find(x=>offerLive(x)&&x.kind==="riceKg"&&x.rice===r.id);
     return `<div class="pz-row" style="border-left-color:${r.color}">${sackSVG(r.color)}<span class="n">${esc(r.name)}${o?`<small>🎁 ${o.min?o.min+" kg மேல ":""}கிலோக்கு ₹${o.value} குறைவு</small>`:hasStock(r)&&r.stock<=0?`<small style="color:#B03A28">தற்போது இல்லை</small>`:""}</span><span class="p">₹${r.rate}<small>/kg</small></span></div>`}).join("")}</div>
   <div class="pz-f">${settings.offers.filter(x=>offerLive(x)&&x.kind!=="riceKg").map(o=>"🎁 "+esc(offerText(o))).join("<br>")}${settings.offers.some(x=>offerLive(x)&&x.kind!=="riceKg")?"<br>":""}<b>${esc(settings.shopName)}</b><br>${esc(settings.address||"")}${settings.shopPhone?" · 📞 "+esc(settings.shopPhone):""}${settings.upi?"<br>UPI: "+esc(settings.upi):""}</div></div>`;
@@ -1731,7 +1980,7 @@ function orderTotal(o){return r2(o.items.reduce((s,i)=>s+i.amount,0)+(o.charge||
 $("#saveOrder").addEventListener("click",()=>{
   const f=readForm();if(!f)return;
   const prev=data.orders.filter(o=>o.phone===f.phone).sort((a,b)=>b.ts-a.ts)[0];
-  $("#odAddr").value=prev?prev.address:"";$("#odDate").value=daysAgo(-1);$("#odVeh").value="";$("#odCharge").value="";$("#odNote").value="";
+  const pf=data.custs.find(x=>x.id===f.phone);$("#odAddr").value=prev?prev.address:(pf&&pf.address)||"";$("#odDate").value=daysAgo(-1);$("#odVeh").value="";$("#odCharge").value="";$("#odNote").value="";
   $("#orderDlg").showModal();
 });
 $("#odClose").addEventListener("click",()=>$("#orderDlg").close());
@@ -1919,7 +2168,7 @@ $("#cloudGo").addEventListener("click",async()=>{
 $("#cloudOff").addEventListener("click",async()=>{if(!confirm("இந்த phone-ல online database துண்டிக்கவா? (Data online-ல அப்படியே இருக்கும்)"))return;try{await firebase.auth().signOut()}catch(e){}try{localStorage.removeItem("rice_cloud")}catch(e){}location.reload()});
 
 /* ---------- Admin shell ---------- */
-function bumpAdmin(){clearTimeout(adminTimer);adminTimer=setTimeout(()=>{if(settings.appLock){lockNow()}else{admin=false;if(role==="owner")role="open";renderAdmin();renderAll()}toast("Owner auto-lock ஆச்சு")},20*60*1000)}
+function bumpAdmin(){clearTimeout(adminTimer);if(remember)return;adminTimer=setTimeout(()=>{lockNow();toast("20 நிமிஷம் use பண்ணல — auto logout")},20*60*1000)}
 function renderAdmin(){
   $("#admLocked").hidden=admin;$("#admOpen").hidden=!admin;
   const first=!settings.pinHash;
@@ -1949,7 +2198,7 @@ function renderRiceAdmin(){
     d.innerHTML=`<div class="r2top"><button class="colorbtn" aria-label="நிறம் மாத்து">${sackSVG(r.color)}</button><input class="rn" value="${esc(r.name)}" aria-label="அரிசி பெயர்">
       <label class="sw"><input type="checkbox" ${r.active?"checked":""} aria-label="விற்பனையில்"><span></span></label><button class="x" aria-label="Delete">🗑</button></div>
       <div class="r2bot"><label>🏠 சில்லறை ₹<input class="rr" type="number" min="0" step="0.5" inputmode="decimal" value="${r.rate}"></label>
-      <label>🏪 மொத்தம் ₹<input class="rw" type="number" min="0" step="0.5" inputmode="decimal" value="${r.wrate}"></label>
+      <label>🏪 மொத்த வியாபாரம் ₹<input class="rw" type="number" min="0" step="0.5" inputmode="decimal" value="${r.wrate}"></label>
       <span class="note">வாங்கியது ${r.cost?"₹"+r2(r.cost):"—"}${r.cost?`<br>லாபம் ₹${r2(r.rate-r.cost)} / ₹${r2(r.wrate-r.cost)}`:""}</span></div>`;
     const commit=async()=>{const n=d.querySelector(".rn").value.trim(),v=parseFloat(d.querySelector(".rr").value),w=parseFloat(d.querySelector(".rw").value);
       if(!n){d.querySelector(".rn").value=r.name;return}
@@ -2096,27 +2345,36 @@ $("#addOffer").addEventListener("click",async()=>{
 
 /* Staff */
 function renderStaff(){
-  $("#appLock").checked=!!settings.appLock;
-  $("#staffList").innerHTML=settings.staff.length?settings.staff.map(s=>`<div class="entry"><span class="av">${esc(initials(s.name))}</span><span class="mid"><b>${esc(s.name)}</b><span>${data.bills.filter(b=>b.by===s.name&&b.date===todayStr()).length} பில் இன்று</span></span><button class="x" data-dst="${s.id}" aria-label="Delete">🗑</button></div>`).join(""):`<p class="note">Staff இல்ல</p>`;
-  $$("#staffList [data-dst]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("இந்த staff-ஐ நீக்கவா?"))return;log("Staff நீக்கம்",(settings.staff.find(s=>s.id===b.dataset.dst)||{}).name);settings.staff=settings.staff.filter(s=>s.id!==b.dataset.dst);await saveSettings("நீக்கியாச்சு");renderStaff()}));
+  $("#ownerRow").innerHTML=`<div class="entry"><span class="av" style="background:#000;color:#E9B423">★</span><span class="mid"><b>${esc(settings.ownerUser||"owner")}</b><span>Main Owner${settings.ownerPhone?" · 📱 "+esc(settings.ownerPhone):""} · கடை & Logo-ல மாத்தலாம்</span></span></div>`;
+  $("#staffList").innerHTML=settings.staff.map(s=>`<div class="entry"><span class="av">${esc(initials(s.name))}</span><span class="mid"><b>${esc(s.name)} <span class="pill"${s.role==="owner"?' style="background:#000;color:#E9B423"':""}>${s.role==="owner"?"Owner":"Staff"}</span></b><span>${s.phone?"📱 "+esc(s.phone)+" · ":""}${data.bills.filter(b=>b.by===s.name&&b.date===todayStr()).length} பில் இன்று</span></span><button class="btn small ghost" data-pw="${s.id}" aria-label="Password மாத்து" title="Password மாத்து">🔑</button><button class="x" data-dst="${s.id}" aria-label="Delete">🗑</button></div>`).join("");
+  $$("#staffList [data-pw]").forEach(b=>b.addEventListener("click",async()=>{const st=settings.staff.find(x=>x.id===b.dataset.pw);const p=prompt(`${st.name}-க்கு புது password`);if(p===null)return;if(p.trim().length<4){toast("குறைஞ்சது 4 எழுத்து");return}st.pinHash=await hashPin(p.trim());log("Password மாற்றம்",st.name);await saveSettings(`${st.name} password மாத்தியாச்சு ✓`)}));
+  $$("#staffList [data-dst]").forEach(b=>b.addEventListener("click",async()=>{const st=settings.staff.find(x=>x.id===b.dataset.dst);if(!confirm(`${st.name} user-ஐ நீக்கவா? இனி login பண்ண முடியாது.`))return;log("User நீக்கம்",st.name);settings.staff=settings.staff.filter(s=>s.id!==b.dataset.dst);await saveSettings("நீக்கியாச்சு");renderStaff()}));
 }
-$("#appLock").addEventListener("change",async e=>{settings.appLock=e.target.checked;await saveSettings(settings.appLock?"App lock ON — அடுத்த முறை PIN கேக்கும்":"App lock OFF")});
 $("#stAdd").addEventListener("click",async()=>{
-  const n=$("#stName").value.trim(),p=$("#stPin").value.trim();if(!n){toast("பெயர் போடுங்க");return}if(!/^\d{4,6}$/.test(p)){toast("4–6 இலக்க PIN");return}
-  const h=await hashPin(p);if(h===settings.pinHash||settings.staff.some(s=>s.pinHash===h)){toast("இந்த PIN வேற ஒருத்தருக்கு இருக்கு");return}
-  settings.staff.push({id:nid("s"),name:n,pinHash:h});log("Staff சேர்",n);$("#stName").value="";$("#stPin").value="";await saveSettings(`${n} சேர்த்தாச்சு ✓`);renderStaff();
+  const n=$("#stName").value.trim(),p=$("#stPin").value.trim(),r=document.querySelector('input[name=strole]:checked').value;
+  if(!n){toast("Username போடுங்க");return}if(/\s/.test(n)){toast("Username-ல space வேண்டாம்");return}if(p.length<4){toast("Password குறைஞ்சது 4 எழுத்து");return}
+  if(n.toLowerCase()===ownerUser()||settings.staff.some(s=>s.name.toLowerCase()===n.toLowerCase())){toast("இந்த username ஏற்கனவே இருக்கு");return}
+  const sp=$("#stPhone").value.replace(/\D/g,"");if(sp&&sp.length!==10){toast("10 இலக்க மொபைல் நம்பர் போடுங்க");return}
+  settings.staff.push({id:nid("s"),name:n,pinHash:await hashPin(p),role:r,phone:sp});$("#stPhone").value="";log("User உருவாக்கம்",`${n} (${r==="owner"?"Owner":"Staff"})`);
+  $("#stName").value="";$("#stPin").value="";$("#sr1").checked=true;await saveSettings(`${n} உருவாக்கியாச்சு ✓ — username: ${n}`);renderStaff();
 });
 
 /* Shop + logo + PIN */
-function renderShop(){$("#sDays").value=settings.creditDays;$("#sLimit").value=settings.defLimit||"";$("#logoPrev").src=logoSrc();$("#sName").value=settings.shopName;$("#sAddr").value=settings.address;$("#sPhone").value=settings.shopPhone;$("#sGst").value=settings.gst;$("#sUpi").value=settings.upi||"";$("#sFoot").value=settings.footer||""}
+function renderShop(){$("#nUser").value=settings.ownerUser||"owner";$("#nPhone").value=settings.ownerPhone||"";$("#sDays").value=settings.creditDays;$("#sLimit").value=settings.defLimit||"";$("#logoPrev").src=logoSrc();$("#sName").value=settings.shopName;$("#sAddr").value=settings.address;$("#sPhone").value=settings.shopPhone;$("#sGst").value=settings.gst;$("#sUpi").value=settings.upi||"";$("#sFoot").value=settings.footer||""}
 $("#logoPick").addEventListener("click",()=>$("#logoFile").click());
 $("#logoReset").addEventListener("click",async()=>{settings.logo="";$("#logoPrev").src=logoSrc();await saveSettings("விவசாய் logo ✓")});
 $("#logoFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=async()=>{
   const w=Math.min(900,img.width),c=document.createElement("canvas");c.width=w;c.height=Math.round(img.height*w/img.width);const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   settings.logo=c.toDataURL("image/jpeg",.85);$("#logoPrev").src=settings.logo;await saveSettings("Logo மாத்தியாச்சு ✓");URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);e.target.value=""});
 $("#saveShop").addEventListener("click",async()=>{settings.creditDays=parseInt($("#sDays").value)||30;settings.defLimit=parseFloat($("#sLimit").value)||0;log("கடை அமைப்பு","மாற்றம்");Object.assign(settings,{shopName:$("#sName").value.trim()||DEFAULT_SETTINGS.shopName,address:$("#sAddr").value.trim(),shopPhone:$("#sPhone").value.trim(),gst:$("#sGst").value.trim(),upi:$("#sUpi").value.trim(),footer:$("#sFoot").value.trim()});await saveSettings("கடை விவரம் சேமிச்சாச்சு ✓")});
-$("#changePin").addEventListener("click",async()=>{const a=$("#np1").value.trim(),b=$("#np2").value.trim();if(!/^\d{4,6}$/.test(a)){toast("4–6 இலக்க எண்");return}if(a!==b){toast("இரண்டு PIN-உம் ஒண்ணா இல்ல");return}
-  const h=await hashPin(a);if(settings.staff.some(s=>s.pinHash===h)){toast("இது staff PIN — வேற PIN போடுங்க");return}settings.pinHash=h;log("Owner PIN மாற்றம்","");$("#np1").value="";$("#np2").value="";await saveSettings("PIN மாத்தியாச்சு ✓")});
+$("#changePin").addEventListener("click",async()=>{
+  const u=$("#nUser").value.trim(),a=$("#np1").value,b=$("#np2").value;
+  if(!u){toast("Username போடுங்க");return}if(settings.staff.some(s=>s.name.toLowerCase()===u.toLowerCase())){toast("இது staff username");return}
+  if(a||b){if(a.length<4){toast("Password குறைஞ்சது 4 எழுத்து");return}if(a!==b){toast("இரண்டு password-உம் ஒண்ணா இல்ல");return}settings.pinHash=await hashPin(a)}
+  const op=$("#nPhone").value.replace(/\D/g,"");if(op&&op.length!==10){toast("10 இலக்க மொபைல் நம்பர் போடுங்க");return}settings.ownerPhone=op;
+  settings.ownerUser=u;log("Owner login மாற்றம்",u);$("#np1").value="";$("#np2").value="";
+  if(remember)store.lsSet(SESSION_KEY,{role:"owner",sid:"",h:settings.pinHash,u,exp:Date.now()+30*864e5});
+  await saveSettings("Owner login சேமிச்சாச்சு ✓")});
 
 /* Backup */
 $("#backupBtn").addEventListener("click",async()=>{const d={app:"arisi-billing",version:3,exported:new Date().toISOString(),settings,...data};
@@ -2148,6 +2406,28 @@ $("#exportXlsx").addEventListener("click",async()=>{
   const buf=XLSX.write(wb,{type:"array",bookType:"xlsx"});if(await downloadBlob(new Blob([buf]),`Vivasay_${todayStr()}.xlsx`))toast("Excel download ஆச்சு ✓");
 });
 
+/* Two simple Excel files */
+function xlFile(rows,widths,sheet,filename){
+  if(!window.XLSX){toast("Excel tool load ஆகல — internet பாருங்க");return}
+  const ws=XLSX.utils.json_to_sheet(rows);ws["!cols"]=widths.map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,sheet);
+  return downloadBlob(new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})]),filename);
+}
+$("#xlSales").addEventListener("click",async()=>{
+  if(!data.bills.length){toast("இன்னும் பில் இல்ல");return}
+  const rows=[];[...data.bills].sort((a,b)=>a.ts-b.ts).forEach(b=>b.items.forEach(i=>rows.push({
+    "தேதி":niceDate(b.date),"நேரம்":b.time,"பில் நம்பர்":invNo(b),"பெயர்":b.name,"போன்":b.phone,
+    "அரிசி":i.variety,"கிலோ":i.kg,"விலை ₹/kg":i.rate,"தொகை ₹":i.amount,"பில் மொத்தம் ₹":b.total,
+    "பணம்":b.payment==="Credit"?"கடன்":b.payment})));
+  if(await xlFile(rows,[11,9,11,20,13,18,7,10,10,12,8],"Sales History",`Sales_History_${todayStr()}.xlsx`))toast("விற்பனை history download ஆச்சு ✓");
+});
+$("#xlCust").addEventListener("click",async()=>{
+  const list=customers().sort((a,b)=>a.name.localeCompare(b.name));
+  if(!list.length){toast("இன்னும் வாடிக்கையாளர் இல்ல");return}
+  const rows=list.map((c,i)=>({"#":i+1,"பெயர்":c.name,"போன்":c.phone}));
+  if(await xlFile(rows,[5,24,14],"Customers",`Customers_${todayStr()}.xlsx`))toast("வாடிக்கையாளர் list download ஆச்சு ✓");
+});
+
 /* Help */
 $("#helpBtn").addEventListener("click",()=>$("#helpDlg").showModal());
 $("#helpClose").addEventListener("click",()=>$("#helpDlg").close());
@@ -2156,7 +2436,7 @@ $("#helpClose").addEventListener("click",()=>$("#helpDlg").close());
 function renderAll(){
   $("#hdrLogo").src=logoSrc();$("#hdrLogo").alt=settings.shopName;$("#hdrName").textContent=settings.shopName;
   const td=todayStr();$("#hdrToday").textContent=rupee(data.bills.filter(b=>b.date===td).reduce((s,b)=>s+b.total,0));
-  $("#roleLbl").textContent=isStaff()?"👤 "+staffName:"இன்று விற்பனை";
+  $("#roleLbl").textContent=isStaff()?"👤 "+staffName:admin?"🔑 "+(ownerName||settings.ownerUser||"Owner"):"இன்று விற்பனை";
   $("#navAdmin").hidden=isStaff();
   document.querySelector('.nav button[data-tab="home"]').hidden=isStaff();
   $(".nav-in").style.gridTemplateColumns=isStaff()?"repeat(3,1fr)":"repeat(5,1fr)";
@@ -2165,7 +2445,7 @@ function renderAll(){
   if(!$("#tab-home").hidden)renderHome();
   if(admin&&curPane&&!$("#tab-admin").hidden)renderPane(curPane);
 }
-emptyCheck();initStorage();showTab(isStaff()?"new":"home");
+emptyCheck();initStorage();applyLang();showTab(isStaff()?"new":"home");
 })();
 
 </script>
